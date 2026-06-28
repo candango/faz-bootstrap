@@ -5,17 +5,21 @@ export declare class FilterableItem {
     value: any;
     category?: string | undefined;
 }
-export type FilterCallback = (query: string) => FilterableItem[];
+export type FilterResult = FilterableItem[] | Promise<FilterableItem[]>;
+export type FilterCallback = (query: string) => FilterResult;
 export type InitCallback = (filterbox: FazBsInputFilterbox) => void;
 export declare class FazBsInputFilterbox extends FazBsElement {
     autocomplete: string;
     items: FilterableItem[];
+    filteredItems: FilterableItem[];
     label: string;
     name: string;
     value: string;
     selectedName: string;
     displayFilter: boolean;
     filtering: boolean;
+    pendingQuery: string;
+    lastResolvedQuery: string;
     filterCallback: FilterCallback | string | undefined;
     initCallback: InitCallback | string | undefined;
     private container;
@@ -26,6 +30,7 @@ export declare class FazBsInputFilterbox extends FazBsElement {
     private filterDelay;
     private filterTimeoutId;
     private beOverTimeoutId;
+    private activeFilterRequestId;
     private overListGroup;
     private inputHasFocus;
     constructor();
@@ -36,11 +41,13 @@ export declare class FazBsInputFilterbox extends FazBsElement {
     get classNames(): string;
     defaultFilterCallback(query: string): FilterableItem[];
     getCategories(filteredItems: FilterableItem[]): string[];
-    get filteredItems(): FilterableItem[];
+    resolveFilterItems(query: string): FilterResult;
+    isPromiseLike(value: FilterResult): value is Promise<FilterableItem[]>;
+    applyFilterResult(requestId: number, query: string, items: FilterableItem[]): void;
+    showFilter(): Promise<void>;
     filterUncategorizedItems(filteredItems: FilterableItem[]): FilterableItem[];
     filteredItemsByCategory(category: string, filteredItems: FilterableItem[]): FilterableItem[];
     doFilter(_: Event): void;
-    showFilter(): void;
     clearFilter(): void;
     clearFilterTimeout(): void;
     verifySelectedValue(): void;
@@ -60,6 +67,7 @@ export declare class FazBsInputFilterbox extends FazBsElement {
     renderInputName(): JSX.Element;
     renderInputValue(): JSX.Element;
     show(): void;
+    resolveCallback<T>(callback: T | string): T;
     afterShow(): void;
 }
 //# sourceMappingURL=filterbox.d.ts.map
