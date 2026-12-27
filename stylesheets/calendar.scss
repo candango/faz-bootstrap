@@ -1,0 +1,7 @@
+@layer custom {
+  faz-bs-calendar {
+    display: block;
+
+    &[hidden] { display: none; }
+  }
+}

@@ -51,3 +51,40 @@ the `<nav>` around it, and `aria-current` on the last entry.
 ```
 
 In CSS, `.breadcrumb-item` becomes `faz-bs-breadcrumb > *`.
+
+## faz-bs-card and faz-bs-card-body
+
+The tag is the card, and the body is gone: put the content directly inside.
+
+```html
+<!-- 0.2.1 -->
+<faz-bs-card kind="primary" extraclasses="mt-3">
+    <faz-bs-card-body>
+        <h3>Title</h3>
+        <p>Text</p>
+    </faz-bs-card-body>
+</faz-bs-card>
+
+<!-- 0.3.0 -->
+<faz-bs-card kind="primary" class="mt-3">
+    <h3>Title</h3>
+    <p>Text</p>
+</faz-bs-card>
+```
+
+An `<img>` that comes first goes to the edges. In CSS, `faz-bs-card > .card` and
+`.card-body` become `faz-bs-card`.
+
+## faz-bs-calendar
+
+Still a box around its content, without the `<div>` that the script added.
+`extraclasses` becomes `class`. `active`, `disabled` and `kind` only added
+Bootstrap classes to that `<div>` and are gone.
+
+```html
+<!-- 0.2.1 -->
+<faz-bs-calendar extraclasses="mt-3">Content</faz-bs-calendar>
+
+<!-- 0.3.0 -->
+<faz-bs-calendar class="mt-3">Content</faz-bs-calendar>
+```

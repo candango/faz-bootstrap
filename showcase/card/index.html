@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/dist/img/faz_square.png">
+
+    <title>Card - Candango Faz Toolkit</title>
+
+    <link href="/dist/vendor/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/dist/css/faz-bs.css" rel="stylesheet">
+    <link href="/dist/css/showcase.css" rel="stylesheet">
+    <script src="/dist/theme.bundle.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <nav aria-label="Breadcrumb"><faz-bs-breadcrumb>
+            <a href="/">Home</a>
+            <span aria-current="page">Card</span>
+        </faz-bs-breadcrumb></nav>
+        <h1>Card</h1>
+
+        <h2>Plain</h2>
+        <p>A card takes any content. No body tag is needed.</p>
+        <div id="cardExample"><faz-bs-card>
+    <h3>Card title</h3>
+    <p>Some text about the subject of the card.</p>
+    <a href="#more">Read more</a>
+</faz-bs-card></div>
+
+        <h2>Kinds</h2>
+        <p>Set <code>kind</code> to change the colors.</p>
+        <div id="cardKindExample"><faz-bs-card kind="primary">Primary <faz-bs-badge>New</faz-bs-badge></faz-bs-card>
+<faz-bs-card kind="secondary">Secondary <faz-bs-badge>New</faz-bs-badge></faz-bs-card>
+<faz-bs-card kind="success">Success <faz-bs-badge>New</faz-bs-badge></faz-bs-card>
+<faz-bs-card kind="danger">Danger <faz-bs-badge>New</faz-bs-badge></faz-bs-card>
+<faz-bs-card kind="warning">Warning <faz-bs-badge>New</faz-bs-badge></faz-bs-card>
+<faz-bs-card kind="info">Info <faz-bs-badge>New</faz-bs-badge></faz-bs-card>
+<faz-bs-card kind="light">Light <faz-bs-badge>New</faz-bs-badge></faz-bs-card>
+<faz-bs-card kind="dark">Dark <faz-bs-badge>New</faz-bs-badge></faz-bs-card></div>
+
+        <h2>Image</h2>
+        <p>An image that comes first goes to the edges.</p>
+        <div id="cardImageExample"><faz-bs-card style="max-width: 12rem">
+    <img src="/dist/img/faz_square.png" alt="Faz" width="400" height="400" style="height: auto">
+    <p>The image fills the top.</p>
+</faz-bs-card></div>
+    </main>
+
+    <script src="/dist/global.bundle.js"></script>
+    <script>
+        codemirrorit("cardExample");
+        codemirrorit("cardKindExample");
+        codemirrorit("cardImageExample");
+    </script>
+</body>
+</html>

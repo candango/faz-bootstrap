@@ -1,0 +1,34 @@
+@use "theme" as *;
+
+@layer custom {
+  faz-bs-card {
+    display: block;
+    border: 1px solid $border;
+    border-radius: $radius;
+    padding: 1rem;
+    background: $surface;
+    color: $text;
+
+    @each $name, $_ in $kinds {
+      &[kind="#{$name}"] {
+        @include kind($name);
+        border-color: var(--kind-bg);
+        background: var(--kind-bg);
+        color: var(--kind-on);
+      }
+    }
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+
+    // An image at the top goes to the edges.
+    > img:first-child {
+      display: block;
+      width: calc(100% + 2rem);
+      margin: -1rem -1rem 1rem;
+      border-radius: $radius $radius 0 0;
+    }
+
+    &[hidden] { display: none; }
+  }
+}

@@ -23,6 +23,8 @@ declare module "solid-js" {
         interface IntrinsicElements {
             "faz-bs-badge": Tag<{ kind?: Kind; pill?: Flag }>;
             "faz-bs-breadcrumb": Tag;
+            "faz-bs-calendar": Tag;
+            "faz-bs-card": Tag<{ kind?: Kind }>;
         }
     }
 }

@@ -17,6 +17,10 @@ declare module "solid-js" {
                 pill?: Flag;
             }>;
             "faz-bs-breadcrumb": Tag;
+            "faz-bs-calendar": Tag;
+            "faz-bs-card": Tag<{
+                kind?: Kind;
+            }>;
         }
     }
 }

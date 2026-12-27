@@ -41,3 +41,29 @@ both("breadcrumb: a slash between entries", async ({ show, page }, styles) => {
     ok(first.right < last.left);
     equal(await page.locator("[hidden]:visible").count(), 0);
 });
+
+const pixel = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
+both("card: kind, and an image on the edges", async ({ show, page }, styles) => {
+    await show(`<faz-bs-badge id="alone">1</faz-bs-badge>
+        <faz-bs-card id="plain"><p id="text">Text</p></faz-bs-card>
+        <faz-bs-card id="kind" kind="primary">Card <faz-bs-badge id="inside">1</faz-bs-badge></faz-bs-card>
+        <faz-bs-card id="image"><img src="${pixel}" alt=""><p>Text</p></faz-bs-card>
+        <faz-bs-card hidden>Hidden</faz-bs-card>`, { styles });
+    const color = selector => style(page, selector, "backgroundColor");
+    notEqual(await color("#kind"), clear);
+    notEqual(await color("#kind"), await color("#plain"));
+    equal(await color("#inside"), await color("#alone"), "a badge must not take the kind of the card");
+    const [card, text] = [await box(page, "#plain"), await box(page, "#text")];
+    // One pixel of border and 16 of padding, and no margin from the paragraph.
+    deepEqual([text.top - card.top, card.bottom - text.bottom].map(Math.round), [17, 17]);
+    const [outer, image] = [await box(page, "#image"), await box(page, "#image img")];
+    deepEqual([image.left - outer.left, outer.right - image.right, image.top - outer.top].map(Math.round), [1, 1, 1]);
+    equal(await page.locator("[hidden]:visible").count(), 0);
+});
+
+both("calendar: a box as wide as the page", async ({ show, page }, styles) => {
+    await show(`<faz-bs-calendar id="c">Day</faz-bs-calendar><faz-bs-calendar hidden>Hidden</faz-bs-calendar>`, { styles });
+    equal((await box(page, "#c")).width, await page.evaluate(() => document.body.clientWidth));
+    equal(await page.locator("[hidden]:visible").count(), 0);
+});
