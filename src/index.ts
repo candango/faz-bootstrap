@@ -18,13 +18,16 @@ declare module "solid-js" {
             "data-kind": Kind;
         }
         interface ExplicitBoolAttributes {
+            hover: boolean;
             pill: boolean;
+            striped: boolean;
         }
         interface IntrinsicElements {
             "faz-bs-badge": Tag<{ kind?: Kind; pill?: Flag }>;
             "faz-bs-breadcrumb": Tag;
             "faz-bs-calendar": Tag;
             "faz-bs-card": Tag<{ kind?: Kind }>;
+            "faz-bs-grid": Tag<{ hover?: Flag; striped?: Flag }>;
         }
     }
 }

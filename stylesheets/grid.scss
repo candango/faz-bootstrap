@@ -1,0 +1,29 @@
+@use "theme" as *;
+
+@layer custom {
+  // A wide table scrolls here instead of widening the page.
+  faz-bs-grid {
+    display: block;
+    overflow-x: auto;
+
+    > table {
+      width: 100%;
+      border-collapse: collapse;
+      color: $text;
+
+      > * > tr > * {
+        border-bottom: 1px solid $border;
+        padding: .5rem;
+        text-align: start;
+        vertical-align: top;
+      }
+      > thead { vertical-align: bottom; }
+      > caption { caption-side: bottom; color: $muted; text-align: start; }
+    }
+
+    @include on("striped") { > table > tbody > tr:nth-of-type(odd) { background: $hover; } }
+    @include on("hover") { > table > tbody > tr:hover { background: $hover; } }
+
+    &[hidden] { display: none; }
+  }
+}

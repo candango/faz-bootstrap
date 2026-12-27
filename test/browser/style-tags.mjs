@@ -67,3 +67,30 @@ both("calendar: a box as wide as the page", async ({ show, page }, styles) => {
     equal((await box(page, "#c")).width, await page.evaluate(() => document.body.clientWidth));
     equal(await page.locator("[hidden]:visible").count(), 0);
 });
+
+const rows = `<table><tbody><tr id="one"><td>1</td></tr><tr id="two"><td>2</td></tr></tbody></table>`;
+
+both("grid: stripes and hover", async ({ show, page, drawn }, styles) => {
+    await show(`<faz-bs-grid striped>${rows}</faz-bs-grid>
+        <faz-bs-grid striped="false" hover>${rows.replaceAll('id="', 'id="h-')}</faz-bs-grid>
+        <faz-bs-grid hidden>Hidden</faz-bs-grid>`, { styles });
+    const color = selector => style(page, selector, "backgroundColor");
+    notEqual(await color("#one"), clear);
+    equal(await color("#two"), clear);
+    equal(await color("#h-one"), clear);
+    await page.hover("#h-two");
+    await drawn();
+    notEqual(await color("#h-two"), clear);
+    equal(await page.locator("[hidden]:visible").count(), 0);
+});
+
+both("grid: a wide table scrolls in its place", async ({ show, page }, styles) => {
+    await page.setViewportSize({ width: 400, height: 700 });
+    await show(`<faz-bs-grid><table><tr>${"<td>somethinglong</td>".repeat(12)}</tr></table></faz-bs-grid>`, { styles });
+    const [inner, outer, whole] = await page.evaluate(() => {
+        const grid = document.querySelector("faz-bs-grid");
+        return [grid.scrollWidth, grid.clientWidth, document.documentElement.scrollWidth];
+    });
+    ok(inner > outer);
+    equal(whole, 400);
+});

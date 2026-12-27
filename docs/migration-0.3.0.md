@@ -88,3 +88,33 @@ Bootstrap classes to that `<div>` and are gone.
 <!-- 0.3.0 -->
 <faz-bs-calendar class="mt-3">Content</faz-bs-calendar>
 ```
+
+## faz-bs-grid, faz-bs-grid-head, faz-bs-grid-row and faz-bs-grid-col
+
+The tag goes around a native table. A wide table scrolls in its place.
+
+```html
+<!-- 0.2.1 -->
+<faz-bs-grid extraclasses="table-striped">
+    <faz-bs-grid-head>
+        <faz-bs-grid-row>
+            <faz-bs-grid-col>Name</faz-bs-grid-col>
+        </faz-bs-grid-row>
+    </faz-bs-grid-head>
+    <faz-bs-grid-row>
+        <faz-bs-grid-col>Ana</faz-bs-grid-col>
+    </faz-bs-grid-row>
+</faz-bs-grid>
+
+<!-- 0.3.0 -->
+<faz-bs-grid striped>
+    <table>
+        <thead><tr><th>Name</th></tr></thead>
+        <tbody><tr><td>Ana</td></tr></tbody>
+    </table>
+</faz-bs-grid>
+```
+
+`table-striped` and `table-hover` become the `striped` and `hover` attributes.
+Stripes need the `<tbody>`, which the browser adds when the page is parsed. In
+CSS, `faz-bs-grid > .table` becomes `faz-bs-grid > table`.

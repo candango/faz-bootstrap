@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/dist/img/faz_square.png">
+
+    <title>Grid - Candango Faz Toolkit</title>
+
+    <link href="/dist/vendor/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/dist/css/faz-bs.css" rel="stylesheet">
+    <link href="/dist/css/showcase.css" rel="stylesheet">
+    <script src="/dist/theme.bundle.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <nav aria-label="Breadcrumb"><faz-bs-breadcrumb>
+            <a href="/">Home</a>
+            <span aria-current="page">Grid</span>
+        </faz-bs-breadcrumb></nav>
+        <h1>Grid</h1>
+
+        <h2>Plain</h2>
+        <p>A native table inside the tag. A wide one scrolls in its place.</p>
+        <div id="gridExample"><faz-bs-grid><table>
+    <caption>People</caption>
+    <thead>
+        <tr><th>#</th><th>Name</th><th>City</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td>Ana</td><td>Santana</td></tr>
+        <tr><td>2</td><td>Bia</td><td>Goiania</td></tr>
+        <tr><td>3</td><td>Joana</td><td>Brasilia</td></tr>
+    </tbody>
+</table></faz-bs-grid></div>
+
+        <h2>Striped, with hover</h2>
+        <p>Set <code>striped</code>, <code>hover</code> or both.</p>
+        <div id="gridStripedExample"><faz-bs-grid striped hover><table>
+    <caption>People</caption>
+    <thead>
+        <tr><th>#</th><th>Name</th><th>City</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>1</td><td>Ana</td><td>Santana</td></tr>
+        <tr><td>2</td><td>Bia</td><td>Goiania</td></tr>
+        <tr><td>3</td><td>Joana</td><td>Brasilia</td></tr>
+    </tbody>
+</table></faz-bs-grid></div>
+    </main>
+
+    <script src="/dist/global.bundle.js"></script>
+    <script>
+        codemirrorit("gridExample");
+        codemirrorit("gridStripedExample");
+    </script>
+</body>
+</html>
