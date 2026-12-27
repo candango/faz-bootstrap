@@ -1,0 +1,4 @@
+// The layers of Bootstrap 6, in its order. The first file of the page to name a
+// layer decides its place, so without this our rules would become the weakest
+// ones whenever our CSS loads before Bootstrap.
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;

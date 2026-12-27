@@ -1,0 +1,62 @@
+@use "sass:list";
+@use "sass:map";
+
+// Colors come from Bootstrap 6 when the page has it, and have a fallback.
+$text: var(--bs-fg-body, #212529);
+$muted: var(--bs-fg-2, #495057);
+$surface: var(--bs-bg-body, #fff);
+$hover: var(--bs-bg-2, #f1f3f5);
+$border: var(--bs-border-color, #dee2e6);
+$link: var(--bs-link-color, #0d6efd);
+$primary: var(--bs-primary-bg, #0d6efd);
+$on-primary: var(--bs-primary-contrast, #fff);
+$danger: var(--bs-danger-fg, #dc3545);
+$focus: var(--bs-focus-ring-color, #86b7fe);
+$radius: var(--bs-radius-5, .375rem);
+
+// A flag attribute is on when present, unless it says "false".
+@mixin on($name) {
+  &[#{$name}]:not([#{$name}="false"]) {
+    @content;
+  }
+}
+
+// Background, text on it, for each kind, when the page has no Bootstrap 6.
+$kinds: (
+  primary: (#0d6efd, #fff),
+  secondary: (#6c757d, #fff),
+  success: (#198754, #fff),
+  danger: (#dc3545, #fff),
+  warning: (#ffc107, #000),
+  info: (#0dcaf0, #000),
+  light: (#f8f9fa, #000),
+  dark: (#212529, #fff),
+);
+
+// Not in Bootstrap 6, so these always use the colors above.
+$only-ours: light, dark;
+
+@function from-bootstrap($kind, $role, $fallback) {
+  @if list.index($only-ours, $kind) { @return $fallback; }
+  @return var(--bs-#{$kind}-#{$role}, #{$fallback});
+}
+
+@mixin kind($name) {
+  $solid: list.nth(map.get($kinds, $name), 1);
+  $on: list.nth(map.get($kinds, $name), 2);
+  --kind-bg: #{from-bootstrap($name, "bg", $solid)};
+  --kind-on: #{from-bootstrap($name, "contrast", $on)};
+  --kind-soft: #{from-bootstrap($name, "bg-subtle", color-mix(in srgb, $solid 20%, #fff))};
+  --kind-text: #{from-bootstrap($name, "fg-emphasis", color-mix(in srgb, $solid 45%, #000))};
+  --kind-border: #{from-bootstrap($name, "border", color-mix(in srgb, $solid 45%, #fff))};
+}
+
+// Sets the colors of the kind attribute, and starts from a default. Without
+// the default, a tag inside another one would take the kind of the outer tag.
+@mixin kinds($default, $attribute: "kind") {
+  @include kind($default);
+
+  @each $name, $_ in $kinds {
+    &[#{$attribute}="#{$name}"] { @include kind($name); }
+  }
+}
