@@ -2,12 +2,14 @@
 // for a fixed time: wait for what the check needs, or for drawn().
 import { deepEqual, equal, notEqual } from "node:assert/strict";
 import { globSync } from "node:fs";
+import { style } from "./read.mjs";
+import { styleTags } from "./style-tags.mjs";
 
 const root = new URL("../../showcase", import.meta.url).pathname;
 const pages = globSync("**/*.html", { cwd: root, exclude: path => path === "dist" })
     .map(path => `/${path}`).sort();
 
-export const checks = {};
+export const checks = { ...styleTags };
 
 // Where every tag is, whether it shows, and how tall the page is.
 const layout = page => page.evaluate(() => [
@@ -57,6 +59,13 @@ for (const path of pages) {
     };
 }
 
+checks["home: links to every page"] = async ({ goto, page }) => {
+    await goto("/index.html");
+    const links = await page.locator("main a").evaluateAll(all => all.map(link => link.pathname));
+    deepEqual(links.map(path => path.replace(/\/$/, "/index.html")).sort(),
+        pages.filter(path => path !== "/index.html"));
+};
+
 const probe = `<faz-probe count="2"><output>2</output><button>Add</button><ul></ul></faz-probe>`;
 const probeStyles = ["vendor/css/bootstrap.min", "probe"];
 
@@ -78,9 +87,6 @@ checks["probe: nothing moves when the script arrives"] = async tools => {
     await nothingMoves(tools, "**/dist/probe.js", () => tools.show(html, { styles: probeStyles, scripts: ["probe"] }));
     equal(await tools.page.locator("[hidden]:visible").count(), 0);
 };
-
-const style = (page, selector, name) => page.locator(selector).evaluate(
-    (element, property) => getComputedStyle(element)[property], name);
 
 for (const [order, styles] of [["after", probeStyles], ["before", probeStyles.toReversed()]]) {
     checks[`layers: our CSS wins when it loads ${order} Bootstrap`] = async ({ show, page }) => {

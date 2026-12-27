@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/dist/img/faz_square.png">
+
+    <title>Badge - Candango Faz Toolkit</title>
+
+    <link href="/dist/vendor/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/dist/css/faz-bs.css" rel="stylesheet">
+    <link href="/dist/css/showcase.css" rel="stylesheet">
+    <script src="/dist/theme.bundle.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <nav aria-label="Breadcrumb"><faz-bs-breadcrumb>
+            <a href="/">Home</a>
+            <span aria-current="page">Badge</span>
+        </faz-bs-breadcrumb></nav>
+        <h1>Badge</h1>
+
+        <h2>In a heading</h2>
+        <p>A badge follows the size of the text around it.</p>
+        <div id="badgeHeadingExample"><h2>Example heading <faz-bs-badge>New</faz-bs-badge></h2>
+<h3>Example heading <faz-bs-badge>New</faz-bs-badge></h3>
+<h4>Example heading <faz-bs-badge>New</faz-bs-badge></h4>
+<h5>Example heading <faz-bs-badge>New</faz-bs-badge></h5>
+<h6>Example heading <faz-bs-badge>New</faz-bs-badge></h6></div>
+
+        <h2>Kinds</h2>
+        <p>Set <code>kind</code> to change the colors.</p>
+        <div id="badgeKindExample"><faz-bs-badge kind="primary">Primary</faz-bs-badge>
+<faz-bs-badge kind="secondary">Secondary</faz-bs-badge>
+<faz-bs-badge kind="success">Success</faz-bs-badge>
+<faz-bs-badge kind="danger">Danger</faz-bs-badge>
+<faz-bs-badge kind="warning">Warning</faz-bs-badge>
+<faz-bs-badge kind="info">Info</faz-bs-badge>
+<faz-bs-badge kind="light">Light</faz-bs-badge>
+<faz-bs-badge kind="dark">Dark</faz-bs-badge></div>
+
+        <h2>Pill</h2>
+        <p>Set <code>pill</code> for round ends.</p>
+        <div id="badgePillExample"><faz-bs-badge pill kind="primary">Primary</faz-bs-badge>
+<faz-bs-badge pill kind="secondary">Secondary</faz-bs-badge>
+<faz-bs-badge pill kind="success">Success</faz-bs-badge>
+<faz-bs-badge pill kind="danger">Danger</faz-bs-badge>
+<faz-bs-badge pill kind="warning">Warning</faz-bs-badge>
+<faz-bs-badge pill kind="info">Info</faz-bs-badge>
+<faz-bs-badge pill kind="light">Light</faz-bs-badge>
+<faz-bs-badge pill kind="dark">Dark</faz-bs-badge></div>
+
+        <h2>Link</h2>
+        <p>Put a link inside, and the whole badge takes the click.</p>
+        <div id="badgeLinkExample"><faz-bs-badge kind="primary"><a href="#orders">4 orders</a></faz-bs-badge></div>
+    </main>
+
+    <script src="/dist/global.bundle.js"></script>
+    <script>
+        codemirrorit("badgeHeadingExample");
+        codemirrorit("badgeKindExample");
+        codemirrorit("badgePillExample");
+        codemirrorit("badgeLinkExample");
+    </script>
+</body>
+</html>

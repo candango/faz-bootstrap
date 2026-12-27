@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/dist/img/faz_square.png">
+
+    <title>Breadcrumb - Candango Faz Toolkit</title>
+
+    <link href="/dist/vendor/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/dist/css/faz-bs.css" rel="stylesheet">
+    <link href="/dist/css/showcase.css" rel="stylesheet">
+    <script src="/dist/theme.bundle.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <nav aria-label="Breadcrumb"><faz-bs-breadcrumb>
+            <a href="/">Home</a>
+            <span aria-current="page">Breadcrumb</span>
+        </faz-bs-breadcrumb></nav>
+        <h1>Breadcrumb</h1>
+
+        <h2>Current page as text</h2>
+        <p>The last entry says <code>aria-current="page"</code>.</p>
+        <div id="breadcrumbExample"><nav aria-label="Example"><faz-bs-breadcrumb>
+    <a href="#root">Root</a>
+    <a href="#first">First level</a>
+    <span aria-current="page">Edge</span>
+</faz-bs-breadcrumb></nav></div>
+
+        <h2>Current page as a link</h2>
+        <div id="breadcrumbLinkExample"><nav aria-label="Example with a link"><faz-bs-breadcrumb>
+    <a href="#root">Root</a>
+    <a href="#first">First level</a>
+    <a href="#edge" aria-current="page">Edge</a>
+</faz-bs-breadcrumb></nav></div>
+    </main>
+
+    <script src="/dist/global.bundle.js"></script>
+    <script>
+        codemirrorit("breadcrumbExample");
+        codemirrorit("breadcrumbLinkExample");
+    </script>
+</body>
+</html>

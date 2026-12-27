@@ -1,0 +1,21 @@
+@use "theme" as *;
+
+@layer custom {
+  faz-bs-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+
+    > a { color: $link; }
+    > [aria-current="page"] { color: $muted; }
+
+    > * + *::before {
+      content: "/" / "";
+      display: inline-block;
+      padding-inline: .5rem;
+      color: $muted;
+    }
+
+    &[hidden] { display: none; }
+  }
+}

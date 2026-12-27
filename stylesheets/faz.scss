@@ -4,3 +4,5 @@
 // Each component is loaded here when it moves to the tag model of Faz. Its
 // rules go inside "@layer custom", and a tag with a display of its own needs
 // "[hidden] { display: none; }", because it beats the hidden attribute.
+@use "badge";
+@use "breadcrumb";
