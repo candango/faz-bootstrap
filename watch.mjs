@@ -17,36 +17,12 @@
 import { context } from "esbuild";
 import { assets } from "./assets.mjs";
 import { entryPoints } from "./entryPoints.mjs";
+import { showcase } from "./showcase.mjs";
 import { copy } from "esbuild-plugin-copy";
 import { solidPlugin } from "esbuild-plugin-solid";
 
-entryPoints.push({ out: "alert-solid.bundle", in: "showcase/src/alert.ts" });
-entryPoints.push({ out: "badge-solid.bundle", in: "showcase/src/badge.ts" });
-entryPoints.push({ out: "breadcrumb-solid.bundle", in: "showcase/src/breadcrumb.ts" });
-entryPoints.push({ out: "button-solid.bundle", in: "showcase/src/button.ts" });
-entryPoints.push({ out: "calendar-pane-solid.bundle", in: "showcase/src/calendar-pane.ts" });
-entryPoints.push({ out: "card-solid.bundle", in: "showcase/src/card.ts" });
-entryPoints.push({ out: "form.bundle", in: "showcase/src/form.ts" });
-entryPoints.push({ out: "index.bundle", in: "showcase/src/index.ts" });
-entryPoints.push({ out: "input.bundle", in: "showcase/src/input.ts" });
-entryPoints.push({ out: "input-group-solid.bundle", in: "showcase/src/input-group.ts" });
-entryPoints.push({ out: "input-filterbox-solid.bundle", in: "showcase/src/input-filterbox.ts" });
-entryPoints.push({ out: "grid-solid.bundle", in: "showcase/src/grid.ts" });
-entryPoints.push({ out: "link-solid.bundle", in: "showcase/src/link.ts" });
-
-entryPoints.push({ out: "list-group-solid.bundle", in: "showcase/src/list-group.ts" });
-entryPoints.push({ out: "nav-solid.bundle", in: "showcase/src/nav.ts" });
-entryPoints.push({ out: "navbar-solid.bundle", in: "showcase/src/navbar.tsx" });
-entryPoints.push({ out: "pagination-solid.bundle", in: "showcase/src/pagination.ts" });
-entryPoints.push({ out: "theme.bundle", in: "src/bs-theme.ts" });
-
-entryPoints.push({ out: "global.bundle", in: "showcase/src/global.ts" });
-entryPoints.push({ out: "css/faz-bs", in: "stylesheets/faz.css"});
-entryPoints.push({ out: "css/showcase", in: "stylesheets/showcase.css"});
-entryPoints.push({ out: "css/calendar", in: "stylesheets/calendar.css"});
-
 let ctx = await context({
-    entryPoints: entryPoints,
+    entryPoints: [...entryPoints, ...showcase],
     bundle: true,
     minify: true,
     write: true,

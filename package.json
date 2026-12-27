@@ -70,17 +70,14 @@
         "ts:declaration": "tsc -p tsconfig.types.json -d --declarationDir types --emitDeclarationOnly && rm -rf tsconfig.types.tsbuildinfo",
         "ts:clean": "rm -rf tsconfig.tsbuildinfo types/*",
         "build": "pnpm run build:clean && pnpm run sass && pnpm run esbuild && pnpm run ts:build && cp -r types dist",
-        "build:prod": "pnpm run build:clean && webpack --config webpack.config.prod.js && pnpm run sass",
         "build:clean": "rm -rf dist",
         "build:vendors": "rm -rf dist",
         "sass": "pnpm run sass:faz && pnpm run sass:showcase",
         "sass:faz": "sass stylesheets/faz.scss dist/css/faz.css --source-map",
         "sass:showcase": "sass stylesheets/showcase.scss dist/css/showcase.css --source-map",
-        "sass:calendar": "sass stylesheets/calendar.scss dist/css/calendar.css --source-map",
-        "sass:dev": "pnpm run sass:dev:faz && pnpm run sass:dev:showcase && pnpm run sass:dev:calendar",
+        "sass:dev": "pnpm run sass:dev:faz && pnpm run sass:dev:showcase",
         "sass:dev:faz": "sass stylesheets/faz.scss stylesheets/faz.css --source-map",
         "sass:dev:showcase": "sass stylesheets/showcase.scss stylesheets/showcase.css --source-map",
-        "sass:dev:calendar": "sass stylesheets/calendar.scss stylesheets/calendar.css --source-map",
         "test": "vitest run"
     },
     "packageManager": "pnpm@10.25.0"
