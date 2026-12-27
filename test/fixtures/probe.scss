@@ -1,0 +1,17 @@
+@use "layers";
+@use "theme";
+
+@layer custom {
+  faz-probe {
+    @include theme.kinds("primary");
+    display: block;
+    color: var(--kind-on);
+    background: var(--kind-bg);
+
+    &[hidden] { display: none; }
+  }
+
+  // Weak on purpose: only the order of the layers can make it win over the
+  // border of the card of Bootstrap.
+  :where(.card) { border: 7px solid theme.$border; }
+}

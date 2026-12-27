@@ -66,7 +66,8 @@
         "sass:dev": "pnpm run sass:dev:faz && pnpm run sass:dev:showcase",
         "sass:dev:faz": "sass stylesheets/faz.scss stylesheets/faz.css --source-map",
         "sass:dev:showcase": "sass stylesheets/showcase.scss stylesheets/showcase.css --source-map",
-        "test": "vitest run"
+        "test": "vitest run",
+        "test:browser": "node test/browser/run.mjs"
     },
     "packageManager": "pnpm@10.25.0"
 }
