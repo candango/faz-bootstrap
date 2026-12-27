@@ -16,13 +16,12 @@
 
 import { context } from "esbuild";
 import { assets } from "./assets.mjs";
-import { entryPoints } from "./entryPoints.mjs";
 import { showcase } from "./showcase.mjs";
 import { copy } from "esbuild-plugin-copy";
 import { solidPlugin } from "esbuild-plugin-solid";
 
 let ctx = await context({
-    entryPoints: [...entryPoints, ...showcase],
+    entryPoints: showcase,
     bundle: true,
     minify: true,
     write: true,

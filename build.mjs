@@ -15,34 +15,7 @@
  */
 
 import { build } from "esbuild";
-import { assets } from "./assets.mjs";
-import {entryPoints} from "./entryPoints.mjs";
-import { copy } from "esbuild-plugin-copy";
-import { solidPlugin } from "esbuild-plugin-solid";
+import { cssBuild, packageBuild, readyBuild } from "./bundles.mjs";
 
-entryPoints.push({ out: "css/faz-bs", in: "dist/css/faz.css" });
-
-await build({
-    entryPoints: entryPoints,
-    bundle: true,
-    minify: true,
-    write: true,
-    treeShaking: true,
-    sourcemap: true,
-    format: "esm",
-    target: ["esnext"],
-    outdir: "dist",
-    logLevel: "info",
-    legalComments: "none",
-    allowOverwrite: true,
-    external: [
-        "faz",
-        "faz/*",
-        "solid-js",
-        "solid-js/*",
-    ],
-    plugins:[
-        solidPlugin(),
-        copy(assets)
-    ]
-}).catch(() => process.exit(1));
+await Promise.all([packageBuild, readyBuild, cssBuild].map(options => build(options)))
+    .catch(() => process.exit(1));

@@ -2,12 +2,9 @@
     "name": "faz-bootstrap",
     "version": "0.2.1",
     "description": "HTML Web Components based on Faz and Bootstrap.",
-    "main": "src/index.ts",
+    "type": "module",
+    "main": "dist/js/index.js",
     "module": "dist/js/index.js",
-    "mainFields": [
-        "module",
-        "main"
-    ],
     "types": "dist/types/index.d.ts",
     "files": [
         "dist",
@@ -63,12 +60,9 @@
         "ts:build": "pnpm run ts:clean && pnpm run ts:declaration",
         "ts:declaration": "tsc -p tsconfig.types.json -d --declarationDir types --emitDeclarationOnly && rm -rf tsconfig.types.tsbuildinfo",
         "ts:clean": "rm -rf tsconfig.tsbuildinfo types/*",
-        "build": "pnpm run build:clean && pnpm run sass && pnpm run esbuild && pnpm run ts:build && cp -r types dist",
+        "build": "pnpm run build:clean && pnpm run sass:faz && pnpm run esbuild && pnpm run ts:build && cp -r types dist",
         "build:clean": "rm -rf dist",
-        "build:vendors": "rm -rf dist",
-        "sass": "pnpm run sass:faz && pnpm run sass:showcase",
         "sass:faz": "sass stylesheets/faz.scss dist/css/faz.css --source-map",
-        "sass:showcase": "sass stylesheets/showcase.scss dist/css/showcase.css --source-map",
         "sass:dev": "pnpm run sass:dev:faz && pnpm run sass:dev:showcase",
         "sass:dev:faz": "sass stylesheets/faz.scss stylesheets/faz.css --source-map",
         "sass:dev:showcase": "sass stylesheets/showcase.scss stylesheets/showcase.css --source-map",
