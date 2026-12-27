@@ -168,3 +168,34 @@ Entries are native elements: `<a>`, `<button>` or `<div>`.
 ```
 
 In CSS, `.list-group-item` becomes `faz-bs-list-group > *`.
+
+## faz-bs-link
+
+Gone. Use `<a>`, with the same `href` and `target`. A disabled link is an `<a>`
+with no `href`. For a color, Bootstrap 6 has the `theme-*` classes.
+
+```html
+<!-- 0.2.1 -->
+<faz-bs-link href="/orders" kind="danger">Orders</faz-bs-link>
+<faz-bs-link href="/orders" disabled="true">Orders</faz-bs-link>
+
+<!-- 0.3.0 -->
+<a href="/orders" class="theme-danger">Orders</a>
+<a aria-disabled="true">Orders</a>
+```
+
+## faz-bs-collapse
+
+Gone. Use `<details>`, which opens and closes by itself, with the keyboard too.
+
+```html
+<!-- 0.2.1 -->
+<button data-bs-toggle="collapse" data-bs-target="#more">More</button>
+<faz-bs-collapse id="more">Text</faz-bs-collapse>
+
+<!-- 0.3.0 -->
+<details>
+    <summary>More</summary>
+    Text
+</details>
+```
