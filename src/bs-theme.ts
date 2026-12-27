@@ -8,7 +8,7 @@
 
 // See: https://stackoverflow.com/a/59499895/2887989
 
-import { Accessor, createSignal, createEffect, Setter } from "solid-js";
+import { Accessor, createEffect, createRoot, createSignal, Setter } from "solid-js";
 
 declare global {
     interface Window {
@@ -28,18 +28,22 @@ window.setStoredTheme = (theme: string) => {
     window.setTheme(theme);
 }
 
+const systemIsDark = window.matchMedia("(prefers-color-scheme: dark)");
+
 window.getPreferredTheme = () => {
-    const storedTheme = window.getStoredTheme();
-    if (storedTheme) {
-        return storedTheme;
+    const stored = window.getStoredTheme();
+    if (stored && stored !== "auto") {
+        return stored;
     }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return systemIsDark.matches ? "dark" : "light";
 }
 
-createEffect(() => {
-    if (!window.theme() || window.theme()==="auto") {
-        document.documentElement.setAttribute('data-bs-theme', window.getPreferredTheme());
-        return;
-    }
-    document.documentElement.setAttribute('data-bs-theme', window.theme() as string);
-}, undefined);
+const apply = () => document.documentElement
+    .setAttribute("data-bs-theme", window.getPreferredTheme());
+
+// theme() is the choice of the user; auto follows the system.
+createRoot(() => createEffect(() => {
+    window.theme();
+    apply();
+}));
+systemIsDark.addEventListener("change", apply);
