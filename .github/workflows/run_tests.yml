@@ -27,6 +27,33 @@ jobs:
       - name: Run build
         run: |
           pnpm run build
+      - name: Check that the committed declarations match the source
+        run: |
+          git diff --exit-code -- types
       - name: Run vitest unit tests
         run: |
           pnpm test
+
+  browser:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+      - name: Install dependencies
+        run: |
+          pnpm install --frozen-lockfile
+      - name: Install Chromium and Firefox
+        run: |
+          pnpm exec playwright-core install --with-deps chromium firefox
+      - name: Run browser checks
+        run: |
+          pnpm run test:browser
