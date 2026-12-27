@@ -38,7 +38,7 @@ export { FazBsInputGroupText } from "./input/group-text";
 
 export { FazBsInputFilterbox } from "./input/filterbox";
 
-export type {InitCallback, FilterCallback } from "./input/filterbox";
+export type {FilterCallback, FilterResult } from "./input/filterbox";
 
 export { FazBsLink } from "./link/link";
 

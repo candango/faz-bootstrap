@@ -1,4 +1,4 @@
-import { InitCallback, FilterCallback } from "./input/filterbox";
+import { FilterCallback, FilterableItem } from "./input/filterbox";
 import { FazElementAttributes } from "faz/src";
 export interface FazBsElementAttributes<T> extends FazElementAttributes<T> {
     kind?: string;
@@ -7,8 +7,8 @@ export interface FazBsElementAttributes<T> extends FazElementAttributes<T> {
 }
 export interface FazBsInputFilterboxAttributes<T> extends FazBsElementAttributes<T> {
     autocomplete?: string;
-    filtercallback?: FilterCallback | string;
-    initcallback?: InitCallback | string | undefined;
+    filtercallback?: FilterCallback;
+    items?: FilterableItem[] | string;
     value?: string;
     label?: string;
 }

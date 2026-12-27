@@ -39,14 +39,8 @@ describe("FazBsInputFilterbox", () => {
         ]);
     });
 
-    test("allows init callback to populate items through setItems", async () => {
-        (window as unknown as { initFilterbox: (filterbox: FazBsInputFilterbox) => void }).initFilterbox = (
-            filterbox: FazBsInputFilterbox
-        ) => {
-            filterbox.setItems([{ name: "Item 1", value: 1 }]);
-        };
-
-        document.body.innerHTML = `<faz-bs-input-filterbox id="filterbox" initcallback="initFilterbox"></faz-bs-input-filterbox>`;
+    test("supports declarative JSON items through the items attribute", async () => {
+        document.body.innerHTML = `<faz-bs-input-filterbox id="filterbox" items='[{"name":"Item 1","value":1}]'></faz-bs-input-filterbox>`;
         await flush();
 
         const filterbox = document.getElementById(

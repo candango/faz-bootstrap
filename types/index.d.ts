@@ -17,7 +17,7 @@ export { FazBsInput } from "./input/input";
 export { FazBsInputGroup } from "./input/group";
 export { FazBsInputGroupText } from "./input/group-text";
 export { FazBsInputFilterbox } from "./input/filterbox";
-export type { InitCallback, FilterCallback } from "./input/filterbox";
+export type { FilterCallback, FilterResult } from "./input/filterbox";
 export { FazBsLink } from "./link/link";
 export { FazBsListGroup, FazBsListGroupItem } from "./list-group/list-group";
 export { FazBsNav, FazBsNavItem, FazBsNavItemContent, FazBsNavTab } from "./nav/nav";

@@ -7,7 +7,6 @@ export declare class FilterableItem {
 }
 export type FilterResult = FilterableItem[] | Promise<FilterableItem[]>;
 export type FilterCallback = (query: string) => FilterResult;
-export type InitCallback = (filterbox: FazBsInputFilterbox) => void;
 export declare class FazBsInputFilterbox extends FazBsElement {
     autocomplete: string;
     items: FilterableItem[];
@@ -20,8 +19,7 @@ export declare class FazBsInputFilterbox extends FazBsElement {
     filtering: boolean;
     pendingQuery: string;
     lastResolvedQuery: string;
-    filterCallback: FilterCallback | string | undefined;
-    initCallback: InitCallback | string | undefined;
+    filterCallback: FilterCallback | undefined;
     private container;
     private inputName;
     private inputValue;
@@ -38,6 +36,7 @@ export declare class FazBsInputFilterbox extends FazBsElement {
     private get inputId();
     private get inputValueId();
     private get listContainer();
+    private parseItemsAttribute;
     get classNames(): string;
     defaultFilterCallback(query: string): FilterableItem[];
     getCategories(filteredItems: FilterableItem[]): string[];
@@ -67,7 +66,6 @@ export declare class FazBsInputFilterbox extends FazBsElement {
     renderInputName(): JSX.Element;
     renderInputValue(): JSX.Element;
     show(): void;
-    resolveCallback<T>(callback: T | string): T;
     afterShow(): void;
 }
 //# sourceMappingURL=filterbox.d.ts.map

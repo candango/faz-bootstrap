@@ -14,8 +14,6 @@ export type FilterResult = FilterableItem[] | Promise<FilterableItem[]>;
 
 export type FilterCallback = (query: string) => FilterResult;
 
-export type InitCallback = (filterbox: FazBsInputFilterbox) => void;
-
 export class FazBsInputFilterbox extends FazBsElement {
 
     public autocomplete: string = "off";
@@ -31,8 +29,7 @@ export class FazBsInputFilterbox extends FazBsElement {
     public pendingQuery: string = "";
     public lastResolvedQuery: string = "";
 
-    public filterCallback: FilterCallback | string | undefined = undefined;
-    public initCallback: InitCallback | string | undefined = undefined;
+    public filterCallback: FilterCallback | undefined = undefined;
 
     private container: JSX.Element | undefined;
     private inputName: JSX.Element | undefined;
@@ -68,11 +65,8 @@ export class FazBsInputFilterbox extends FazBsElement {
                 case "autocomplete":
                     this.autocomplete = attribute.value.toLowerCase();
                     break;
-                case "filtercallback":
-                    this.filterCallback = attribute.value;
-                    break;
-                case "initcallback":
-                    this.initCallback = attribute.value;
+                case "items":
+                    this.items = this.parseItemsAttribute(attribute.value);
                     break;
                 case "value":
                     this.value = attribute.value;
@@ -113,6 +107,15 @@ export class FazBsInputFilterbox extends FazBsElement {
         return `${this.prefixId}-list-container-${this.id}`;
     }
 
+    private parseItemsAttribute(value: string): FilterableItem[] {
+        try {
+            const parsedItems = JSON.parse(value) as FilterableItem[];
+            return Array.isArray(parsedItems) ? parsedItems : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
     get classNames() {
         let classes = ["badge"];
         if (this.extraClasses) {
@@ -142,7 +145,7 @@ export class FazBsInputFilterbox extends FazBsElement {
 
     resolveFilterItems(query: string): FilterResult {
         if (this.filterCallback !== undefined) {
-            return (this.filterCallback as FilterCallback)(query);
+            return this.filterCallback(query);
         }
         return this.defaultFilterCallback(query);
     }
@@ -383,21 +386,6 @@ export class FazBsInputFilterbox extends FazBsElement {
         render(() => this.container, this);
     }
 
-    resolveCallback<T>(callback: T | string): T {
-        if (typeof callback !== "string") {
-            return callback;
-        }
-
-        const globalCallback = (globalThis as Record<string, unknown>)[callback];
-        if (typeof globalCallback === "function") {
-            return globalCallback as T;
-        }
-
-        // Avoiding calling eval directly
-        // See: https://esbuild.github.io/content-types/#direct-eval
-        return (0, eval)(callback) as T;
-    }
-
     afterShow() {
         createEffect(() => {
             const selectedName = this.selectedName;
@@ -407,17 +395,6 @@ export class FazBsInputFilterbox extends FazBsElement {
             }
         });
         super.afterShow();
-        if(typeof this.initCallback === "string") {
-            this.initCallback = this.resolveCallback<InitCallback>(this.initCallback);
-        }
-        if(this.filterCallback) {
-            if(typeof this.filterCallback === "string") {
-                this.filterCallback = this.resolveCallback<FilterCallback>(this.filterCallback);
-            }
-        }
-        if (this.initCallback) {
-            (this.initCallback as InitCallback)(this);
-        }
     }
 }
 

@@ -30,10 +30,10 @@
     <div class="card">
         <div class="card-body">
             <h2 class="card-title">Local items</h2>
-            <p class="card-text">An input Filterbox with an init callback that seeds local items.</p>
+            <p class="card-text">An input Filterbox with declarative local items configured through a JSON attribute.</p>
             <div id="localFilterboxExample"><faz-bs-input-filterbox id="basicfilterbox"
                           name="basicfilterbox"
-                          initcallback="initBasicInitialItems">
+                          items='[{"name":"Item 1","value":1},{"name":"Item 2","value":2},{"name":"Item Category 1","value":3,"category":"Cat 1"},{"name":"Item Category 2","value":4,"category":"Cat 1"},{"name":"Item Category 3","value":5,"category":"Cat 2"}]'>
             </faz-bs-input-filterbox></div>
         </div>
     </div>
@@ -43,8 +43,7 @@
             <h2 class="card-title">Remote async items</h2>
             <p class="card-text">This example uses MSW plus fetch to simulate remote requests while the Filterbox waits for async results.</p>
             <div id="remoteFilterboxExample"><faz-bs-input-filterbox id="remotefilterbox"
-                          name="remotefilterbox"
-                          filtercallback="remoteFilterItems">
+                          name="remotefilterbox">
             </faz-bs-input-filterbox></div>
         </div>
     </div>
