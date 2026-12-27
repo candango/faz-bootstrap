@@ -1,0 +1,45 @@
+@use "theme" as *;
+
+@layer custom {
+  faz-bs-list-group {
+    display: flex;
+    flex-direction: column;
+    border-radius: $radius;
+
+    > * {
+      display: block;
+      border: 1px solid $border;
+      padding: .5rem 1rem;
+      background: $surface;
+      color: $text;
+      font: inherit;
+      text-align: start;
+      text-decoration: none;
+
+      + * { border-top: 0; }
+      &:first-child { border-radius: $radius $radius 0 0; }
+      &:last-child { border-radius: 0 0 $radius $radius; }
+      &:only-child { border-radius: $radius; }
+
+      @each $name, $_ in $kinds {
+        &[data-kind="#{$name}"] {
+          @include kind($name);
+          background: var(--kind-soft);
+          color: var(--kind-text);
+        }
+      }
+    }
+
+    > :is(a, button):is(:hover, :focus-visible) { background: $hover; color: $text; }
+
+    > [aria-current]:not([aria-current="false"]) {
+      border-color: $primary;
+      background: $primary;
+      color: $on-primary;
+    }
+
+    > :is([aria-disabled="true"], :disabled) { opacity: .5; pointer-events: none; }
+
+    &[hidden] { display: none; }
+  }
+}

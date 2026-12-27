@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/dist/img/faz_square.png">
+
+    <title>Input group - Candango Faz Toolkit</title>
+
+    <link href="/dist/vendor/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/dist/css/faz-bs.css" rel="stylesheet">
+    <link href="/dist/css/showcase.css" rel="stylesheet">
+    <script src="/dist/theme.bundle.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <nav aria-label="Breadcrumb"><faz-bs-breadcrumb>
+            <a href="/">Home</a>
+            <span aria-current="page">Input group</span>
+        </faz-bs-breadcrumb></nav>
+        <h1>Input group</h1>
+
+        <h2>Text before</h2>
+        <p>A <code>span</code> or a <code>label</code> next to a field.</p>
+        <div id="inputGroupExample"><faz-bs-input-group>
+    <span>@</span>
+    <input type="text" placeholder="Username" aria-label="Username">
+</faz-bs-input-group></div>
+
+        <h2>Text on both sides</h2>
+        <div id="inputGroupBothExample"><faz-bs-input-group>
+    <label for="price">R$</label>
+    <input id="price" type="text" inputmode="decimal">
+    <span>,00</span>
+</faz-bs-input-group></div>
+    </main>
+
+    <script src="/dist/global.bundle.js"></script>
+    <script>
+        codemirrorit("inputGroupExample");
+        codemirrorit("inputGroupBothExample");
+    </script>
+</body>
+</html>

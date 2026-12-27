@@ -94,3 +94,43 @@ both("grid: a wide table scrolls in its place", async ({ show, page }, styles) =
     ok(inner > outer);
     equal(whole, 400);
 });
+
+both("input-group: one shape made of its parts", async ({ show, page }, styles) => {
+    await show(`<faz-bs-input-group id="g"><label for="i">R$</label><input id="i"><span>,00</span></faz-bs-input-group>
+        <faz-bs-input-group hidden>Hidden</faz-bs-input-group>`, { styles });
+    const [group, label, input, span] = await Promise.all(["#g", "#g label", "#g input", "#g span"].map(part => box(page, part)));
+    for (const part of [label, input, span]) deepEqual([part.top, part.height], [group.top, group.height]);
+    // The borders of neighbors are one.
+    deepEqual([label.right - input.left, input.right - span.left].map(Math.round), [1, 1]);
+    equal(Math.round(span.right), Math.round(group.right));
+    const radius = (part, corner) => style(page, `#g ${part}`, `border${corner}Radius`);
+    notEqual(await radius("label", "TopLeft"), "0px");
+    equal(await radius("label", "TopRight"), "0px");
+    equal(await radius("input", "TopLeft"), "0px");
+    notEqual(await radius("span", "BottomRight"), "0px");
+    await page.click("#g label");
+    equal(await page.evaluate(() => document.activeElement.id), "i");
+    equal(await style(page, "#i", "outlineStyle"), "solid");
+    equal(await page.locator("[hidden]:visible").count(), 0);
+});
+
+both("list-group: current, kind and disabled", async ({ show, page, drawn }, styles) => {
+    await show(`<faz-bs-list-group id="g"><a id="a" href="#a">A</a><div id="b">B</div>
+        <div id="current" aria-current="true">C</div><div id="no" aria-current="false">D</div>
+        <div id="kind" data-kind="warning">E</div><a id="off" aria-disabled="true">F</a></faz-bs-list-group>
+        <faz-bs-list-group hidden>Hidden</faz-bs-list-group>`, { styles });
+    const color = selector => style(page, selector, "backgroundColor");
+    const plain = await color("#b");
+    notEqual(await color("#current"), plain);
+    equal(await color("#no"), plain);
+    notEqual(await color("#kind"), plain);
+    equal(await style(page, "#off", "pointerEvents"), "none");
+    // Entries touch, with one border between them.
+    equal((await box(page, "#a")).bottom, (await box(page, "#b")).top);
+    equal(await style(page, "#b", "borderTopWidth"), "0px");
+    equal((await box(page, "#a")).width, (await box(page, "#g")).width);
+    await page.hover("#a");
+    await drawn();
+    notEqual(await color("#a"), plain);
+    equal(await page.locator("[hidden]:visible").count(), 0);
+});

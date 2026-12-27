@@ -28,6 +28,8 @@ declare module "solid-js" {
             "faz-bs-calendar": Tag;
             "faz-bs-card": Tag<{ kind?: Kind }>;
             "faz-bs-grid": Tag<{ hover?: Flag; striped?: Flag }>;
+            "faz-bs-input-group": Tag;
+            "faz-bs-list-group": Tag;
         }
     }
 }

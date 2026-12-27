@@ -118,3 +118,53 @@ The tag goes around a native table. A wide table scrolls in its place.
 `table-striped` and `table-hover` become the `striped` and `hover` attributes.
 Stripes need the `<tbody>`, which the browser adds when the page is parsed. In
 CSS, `faz-bs-grid > .table` becomes `faz-bs-grid > table`.
+
+## faz-bs-input-group and faz-bs-input-group-text
+
+The text is a `<span>`, or a `<label>` when it names the field.
+
+```html
+<!-- 0.2.1 -->
+<faz-bs-input-group>
+    <faz-bs-input-group-text>@</faz-bs-input-group-text>
+    <input type="text" class="form-control" aria-label="User">
+</faz-bs-input-group>
+
+<!-- 0.3.0 -->
+<faz-bs-input-group>
+    <span>@</span>
+    <input type="text" aria-label="User">
+</faz-bs-input-group>
+```
+
+`active`, `disabled` and `kind` only added classes and are gone. In CSS,
+`.input-group-text` becomes `faz-bs-input-group > :is(span, label)`.
+
+## faz-bs-list-group and faz-bs-list-group-item
+
+Entries are native elements: `<a>`, `<button>` or `<div>`.
+
+| 0.2.1, on the item | 0.3.0, on the native element |
+|---|---|
+| `href` or `link` | `<a href>` |
+| `active` | `aria-current="true"` |
+| `disabled` | `aria-disabled="true"` with no `href`, or `disabled` on a `<button>` |
+| `kind` | `data-kind` |
+
+```html
+<!-- 0.2.1 -->
+<faz-bs-list-group>
+    <faz-bs-list-group-item href="/orders">Orders</faz-bs-list-group-item>
+    <faz-bs-list-group-item active="true">Clients</faz-bs-list-group-item>
+    <faz-bs-list-group-item kind="warning">Stock</faz-bs-list-group-item>
+</faz-bs-list-group>
+
+<!-- 0.3.0 -->
+<faz-bs-list-group>
+    <a href="/orders">Orders</a>
+    <div aria-current="true">Clients</div>
+    <div data-kind="warning">Stock</div>
+</faz-bs-list-group>
+```
+
+In CSS, `.list-group-item` becomes `faz-bs-list-group > *`.

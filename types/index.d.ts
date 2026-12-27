@@ -27,6 +27,8 @@ declare module "solid-js" {
                 hover?: Flag;
                 striped?: Flag;
             }>;
+            "faz-bs-input-group": Tag;
+            "faz-bs-list-group": Tag;
         }
     }
 }

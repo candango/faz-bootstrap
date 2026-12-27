@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="/dist/img/faz_square.png">
+
+    <title>List group - Candango Faz Toolkit</title>
+
+    <link href="/dist/vendor/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/dist/css/faz-bs.css" rel="stylesheet">
+    <link href="/dist/css/showcase.css" rel="stylesheet">
+    <script src="/dist/theme.bundle.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <nav aria-label="Breadcrumb"><faz-bs-breadcrumb>
+            <a href="/">Home</a>
+            <span aria-current="page">List group</span>
+        </faz-bs-breadcrumb></nav>
+        <h1>List group</h1>
+
+        <h2>Entries</h2>
+        <p>Each entry is a native element.</p>
+        <div id="listGroupExample"><faz-bs-list-group>
+    <div>An item</div>
+    <a href="#second">An item with a link</a>
+    <a aria-disabled="true">A disabled link has no href</a>
+    <div aria-current="true">The current item</div>
+</faz-bs-list-group></div>
+
+        <h2>Kinds</h2>
+        <p>Set <code>data-kind</code> on the entry.</p>
+        <div id="listGroupKindExample"><faz-bs-list-group>
+    <div data-kind="primary">Primary</div>
+    <div data-kind="secondary">Secondary</div>
+    <div data-kind="success">Success</div>
+    <div data-kind="danger">Danger</div>
+    <div data-kind="warning">Warning</div>
+    <div data-kind="info">Info</div>
+    <div data-kind="light">Light</div>
+    <div data-kind="dark">Dark</div>
+</faz-bs-list-group></div>
+    </main>
+
+    <script src="/dist/global.bundle.js"></script>
+    <script>
+        codemirrorit("listGroupExample");
+        codemirrorit("listGroupKindExample");
+    </script>
+</body>
+</html>
