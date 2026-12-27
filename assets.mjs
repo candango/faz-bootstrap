@@ -15,15 +15,7 @@
  */
 
 export const assets = {
-    assets:[
-        {
-            from: "node_modules/bootstrap/dist/js/bootstrap.min.js",
-            to: "vendor/bootstrap.min.js"
-        },
-        {
-            from: "node_modules/bootstrap/dist/js/bootstrap.min.js.map",
-            to: "vendor/bootstrap.min.js.map"
-        },
+    assets: [
         {
             from: "node_modules/bootstrap/dist/css/bootstrap.min.css",
             to: "vendor/css/bootstrap.min.css",
@@ -33,20 +25,8 @@ export const assets = {
             to: "vendor/css/bootstrap.min.css.map",
         },
         {
-            from: "node_modules/jquery/dist/jquery.min.js",
-            to: "vendor/jquery.min.js",
-        },
-        {
-            from: "node_modules/@popperjs/core/dist/umd/popper.min.js",
-            to: "vendor/popper.min.js",
-        },
-        {
-            from: "node_modules/@popperjs/core/dist/umd/popper.min.js.map",
-            to: "vendor/popper.min.js.map",
-        },
-        {
             from: "img/faz_square.png",
             to: "img/faz_square.png",
         },
-    ]
-}
+    ],
+};

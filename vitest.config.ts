@@ -4,9 +4,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
     plugins: [solid()],
     resolve: {
-        alias: {
-            "faz/src": "faz",
-        },
+        dedupe: ["solid-js"],
         conditions: ["development", "browser"],
     },
     test: {
